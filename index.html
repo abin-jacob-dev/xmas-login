@@ -632,7 +632,7 @@ svg {
 .light-string .bulb-halo {
   fill: var(--c);
   opacity: 0;
-  filter: blur(3.2px);
+  filter: blur(2.8px);
   transition: opacity 0.5s ease;
   transition-delay: calc(var(--i) * 55ms);
 }
@@ -707,10 +707,10 @@ svg {
 @keyframes bulb-breathe {
   0%,
   100% {
-    opacity: 0.34;
+    opacity: 0.42;
   }
   50% {
-    opacity: 0.62;
+    opacity: 0.78;
   }
 }
 
@@ -1660,6 +1660,64 @@ svg {
   }
 }
 
+/* short phones: keep the full layout within a shorter screen */
+@media (max-width: 600px) and (max-height: 790px) {
+  .festive-panel {
+    height: 234px;
+    padding-top: 14px;
+  }
+
+  .hero-copy {
+    margin-top: 10px;
+  }
+
+  .hero-title {
+    margin-top: 7px;
+    font-size: 28px;
+  }
+
+  .login-panel {
+    margin-top: -16px;
+    padding-bottom: 12px;
+  }
+
+  .login-card {
+    padding-top: 15px;
+    padding-bottom: 12px;
+  }
+
+  .login-form {
+    margin-top: 2px;
+  }
+
+  .field-label {
+    margin-bottom: 5px;
+  }
+
+  .input-shell {
+    height: 45px;
+  }
+
+  .field-error {
+    min-height: 15px;
+    margin-top: 2px;
+  }
+
+  .form-meta {
+    min-height: 17px;
+    margin-top: 5px;
+  }
+
+  .login-btn {
+    height: 45px;
+    margin-top: 5px;
+  }
+
+  .card-foot {
+    display: none;
+  }
+}
+
 /* =========================================================
    Motion preferences
    ========================================================= */
@@ -1701,35 +1759,39 @@ svg {
       <defs>
         <g id="d-reindeer">
           <!-- tail -->
-          <path d="M32 44C25 39 20 40 15 34C17 43 23 49 32 49Z" fill="currentColor"/>
-          <!-- far legs -->
-          <path d="M42 53C36 62 30 70 23 76" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M82 54C88 63 94 71 101 78" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round"/>
-          <!-- body -->
-          <path d="M30 46C30 36 44 30 60 30C72 30 82 32 88 38C93 44 92 53 85 57C72 63 48 62 36 56C32 54 30 50 30 46Z" fill="currentColor"/>
-          <!-- near legs -->
-          <path d="M48 56C44 66 39 75 33 83" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"/>
-          <path d="M76 58C84 68 90 76 96 82" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"/>
-          <!-- neck and head -->
-          <path d="M78 42C86 34 94 28 102 22C106 18 112 19 116 23C119 27 117 32 112 33C108 34 104 35 101 39C96 46 91 53 84 58Z" fill="currentColor"/>
-          <!-- ear -->
-          <path d="M101 20C100 15 102 11 106 9C106 13 107 17 108 20Z" fill="currentColor"/>
-          <!-- antlers -->
-          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M105 16C101 10 95 6 88 5"/>
-            <path d="M98 8L90 9"/>
-            <path d="M101 12L99 4"/>
-            <path d="M108 15C111 9 115 5 121 4"/>
-            <path d="M113 9L119 10"/>
-            <path d="M114 7L118 2"/>
+          <path d="M28 42C23 38 20 33 20 28C25 31 30 35 34 40Z" fill="currentColor"/>
+          <!-- slender legs, galloping pose -->
+          <g fill="none" stroke="currentColor" stroke-linecap="round">
+            <path d="M33 51C27 53 22 55 17 57" stroke-width="5.4"/>
+            <path d="M17 57C13 62 10 67 8 72" stroke-width="3.4"/>
+            <path d="M41 55C35 57 29 60 23 65" stroke-width="6"/>
+            <path d="M23 65C19 70 15 77 12 83" stroke-width="3.8"/>
+            <path d="M67 56C73 62 77 68 79 74" stroke-width="5.4"/>
+            <path d="M79 74C81 79 82 83 83 87" stroke-width="3.4"/>
+            <path d="M77 56C84 62 88 68 91 75" stroke-width="6"/>
+            <path d="M91 75C92 80 93 84 93 88" stroke-width="3.8"/>
           </g>
-          <!-- eye and gold nose -->
-          <circle cx="108" cy="25" r="1.5" fill="#F3CB68"/>
-          <circle cx="116.2" cy="27" r="2.2" fill="#F0BE4B"/>
-          <!-- harness -->
-          <path d="M84 35C80 42 82 50 88 55" fill="none" stroke="#E0A526" stroke-width="2" stroke-linecap="round"/>
-          <path d="M76 34C84 40 82 54 72 59" fill="none" stroke="#E0A526" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
-          <circle cx="84" cy="49" r="1.8" fill="#F0BE4B"/>
+          <!-- body -->
+          <path d="M26 45C26 38 34 35 44 36C54 37 62 33 72 33C82 33 89 40 90 49C90 56 85 61 76 62C64 64 48 61 38 57C31 54 26 51 26 45Z" fill="currentColor"/>
+          <!-- neck and long muzzle -->
+          <path d="M71 36C77 28 84 22 90 18C94 15 100 16 104 19C108 21 113 23 116 26C118 28 117 32 113 33C109 34 104 32 101 32C98 36 96 42 92 48C88 54 82 58 76 58Z" fill="currentColor"/>
+          <!-- ear -->
+          <path d="M93 18C91 12 92 8 96 5C97 9 98 13 99 17Z" fill="currentColor"/>
+          <!-- branching antlers -->
+          <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M97 14C93 8 87 4 79 3"/>
+            <path d="M90 7L81 8"/>
+            <path d="M93 11L92 2"/>
+            <path d="M98 14L102 7"/>
+            <path d="M100 13C103 7 109 3 116 2"/>
+            <path d="M107 7L114 8"/>
+            <path d="M108 5L111 0"/>
+          </g>
+          <!-- glowing gold nose -->
+          <circle cx="116.2" cy="27" r="2.4" fill="#F0BE4B"/>
+          <!-- gold breast collar and bell -->
+          <path d="M76 34C86 38 90 47 87 55" fill="none" stroke="#E0A526" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="85.5" cy="46" r="2" fill="#F0BE4B"/>
         </g>
       </defs>
 
@@ -1765,13 +1827,13 @@ svg {
       <path class="sleigh-star" d="M24 33C24.4 37 26 38.6 30 39C26 39.4 24.4 41 24 45C23.6 41 22 39.4 18 39C22 38.6 23.6 37 24 33Z"/>
       <path d="M26 64C46 76 76 72 96 57" fill="none" stroke="#E0A526" stroke-width="2" stroke-linecap="round" opacity=".95"/>
 
-      <!-- reins -->
-      <path class="reins" d="M100 56C124 52 146 44 168 36"/>
-      <path class="reins" d="M100 56C146 58 196 56 262 53"/>
+      <!-- two reindeer in tandem -->
+      <use href="#d-reindeer" transform="translate(106 6) scale(.70)"/>
+      <use href="#d-reindeer" transform="translate(192 18) scale(.83)"/>
 
-      <!-- two reindeer, clearly spaced -->
-      <use href="#d-reindeer" transform="translate(108 8) scale(.72)"/>
-      <use href="#d-reindeer" transform="translate(196 20) scale(.85)"/>
+      <!-- reins attach to each gold collar -->
+      <path class="reins" d="M100 56C122 52 144 43 165 35.5"/>
+      <path class="reins" d="M168 35.7C198 40 230 48 260 52.4"/>
     </svg>
 
     <!-- Desktop winter landscape: tree, snowman, gifts, snowdrifts -->
@@ -1818,9 +1880,9 @@ svg {
         <path d="M186 188L230 160L274 188V236H186Z" fill="#0E274A"/>
         <path d="M180 189L230 156L280 189" fill="none" stroke="#EAF4FF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         <g>
-          <rect x="199" y="198" width="11" height="24" rx="5.5" fill="#E0A526"/>
-          <rect x="218" y="198" width="11" height="24" rx="5.5" fill="#0A1D39"/>
-          <rect x="237" y="198" width="11" height="24" rx="5.5" fill="#E0A526"/>
+          <rect x="205" y="198" width="11" height="24" rx="5.5" fill="#E0A526"/>
+          <rect x="224" y="198" width="11" height="24" rx="5.5" fill="#0A1D39"/>
+          <rect x="243" y="198" width="11" height="24" rx="5.5" fill="#E0A526"/>
         </g>
 
         <!-- clock tower -->
@@ -1838,11 +1900,11 @@ svg {
         <path d="M314 192L374 164L436 196V236H314Z" fill="#0F294C"/>
         <path d="M309 193L374 161L441 196" fill="none" stroke="#EAF4FF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         <g>
-          <rect x="331" y="203" width="11" height="22" rx="5.5" fill="#E0A526"/>
-          <rect x="352" y="203" width="11" height="22" rx="5.5" fill="#0A1D39"/>
-          <rect x="373" y="203" width="11" height="22" rx="5.5" fill="#E0A526"/>
-          <rect x="394" y="203" width="11" height="22" rx="5.5" fill="#0A1D39"/>
-          <rect x="415" y="203" width="11" height="22" rx="5.5" fill="#E0A526"/>
+          <rect x="327" y="203" width="11" height="22" rx="5.5" fill="#E0A526"/>
+          <rect x="348" y="203" width="11" height="22" rx="5.5" fill="#0A1D39"/>
+          <rect x="369" y="203" width="11" height="22" rx="5.5" fill="#E0A526"/>
+          <rect x="390" y="203" width="11" height="22" rx="5.5" fill="#0A1D39"/>
+          <rect x="411" y="203" width="11" height="22" rx="5.5" fill="#E0A526"/>
         </g>
       </g>
 
@@ -1870,8 +1932,8 @@ svg {
         <ellipse cx="388" cy="276" rx="31" ry="6" fill="#0B1D3A" opacity=".16"/>
         <!-- twig arms -->
         <g fill="none" stroke="#5B2737" stroke-width="2.6" stroke-linecap="round">
-          <path d="M367 230L348 214M357 221L350 224M354 217L349 212"/>
-          <path d="M409 230L427 214M419 221L425 224M422 217L427 212"/>
+          <path d="M370 230L348 214M358 221L351 224M355 217L350 212"/>
+          <path d="M406 230L427 214M418 221L424 224M421 217L426 212"/>
         </g>
         <circle cx="388" cy="252" r="24" fill="url(#d-snowman)" stroke="#B8D0E9" stroke-width="1.4"/>
         <circle cx="388" cy="227" r="18" fill="url(#d-snowman)" stroke="#B8D0E9" stroke-width="1.4"/>
@@ -1893,7 +1955,7 @@ svg {
         <circle cx="393.4" cy="198" r="1.7" fill="#0B1D3A"/>
         <circle cx="379.5" cy="203.5" r="2.6" fill="#C45B82" opacity=".38"/>
         <circle cx="396.5" cy="203.5" r="2.6" fill="#C45B82" opacity=".38"/>
-        <path d="M388 201L400.5 204L388 206.2Z" fill="#E0A526"/>
+        <path d="M388 201L403 204.2L388 206.2Z" fill="#E0A526"/>
         <g fill="#0B1D3A" opacity=".62">
           <circle cx="383" cy="208.6" r="1"/>
           <circle cx="388" cy="210" r="1"/>
@@ -1966,7 +2028,7 @@ svg {
         </g>
 
         <!-- star on top -->
-        <circle cx="598" cy="36" r="34" fill="url(#d-halo)"/>
+        <circle cx="598" cy="33.8" r="34" fill="url(#d-halo)"/>
         <path d="M598.0 13.0L603.7 28.2L619.9 28.9L607.2 39.0L611.5 54.6L598.0 45.7L584.5 54.6L588.8 39.0L576.1 28.9L592.3 28.2Z" fill="#F0BE4B" filter="url(#d-glow)"/>
         <path d="M598 21L600.5 29.5L607.5 30L601.8 34L603.8 41L598 36.6L592.2 41L594.2 34L588.5 30L595.5 29.5Z" fill="#FFF1C6" opacity=".55"/>
       </g>
@@ -2027,7 +2089,7 @@ svg {
         <circle cx="305" cy="68" r="2.4" fill="#9B1B4B"/>
         <circle cx="323" cy="68" r="2.6" fill="#E0A526"/>
 
-        <circle cx="314" cy="24" r="21" fill="url(#m-halo)"/>
+        <circle cx="314" cy="22.6" r="21" fill="url(#m-halo)"/>
         <path d="M314.0 9.0L317.7 18.9L328.3 19.4L320.0 25.9L322.8 36.1L314.0 30.3L305.2 36.1L308.0 25.9L299.7 19.4L310.3 18.9Z" fill="#F0BE4B"/>
       </g>
     </svg>
@@ -2182,7 +2244,7 @@ svg {
           <div class="input-shell">
             <span class="prefix">+91</span>
             <span class="prefix-divider" aria-hidden="true"></span>
-            <input class="field-input" id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required aria-describedby="phone-error">
+            <input class="field-input" id="phone" type="tel" inputmode="numeric" enterkeyhint="next" autocomplete="tel-national" placeholder="10-digit mobile number" pattern="[0-9]{10}" minlength="10" maxlength="10" required aria-describedby="phone-error">
           </div>
           <p class="field-error" id="phone-error" role="alert">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 1.6 20.4h20.8L12 2.4Zm-1.1 6.4h2.2v5.8h-2.2V8.8Zm0 7.4h2.2v2.2h-2.2v-2.2Z"/></svg>
